@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Generator AI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+  <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg p-6">
+    <h1 class="text-2xl font-bold mb-4 text-center">Prompt Generator untuk AI</h1>
+    
+    <!-- Nama Sistem -->
+    <label class="block font-semibold mb-2">Nama Sistem</label>
+    <input id="systemName" type="text" placeholder="Contoh: SmartAttendance" class="w-full border rounded p-2 mb-4">
+
+    <!-- Fungsi Utama -->
+    <label class="block font-semibold mb-2">Fungsi Utama (satu setiap baris)</label>
+    <textarea id="features" rows="4" placeholder="Contoh:
+1. Login dan Logout
+2. Check-In dan Check-Out
+3. Dashboard laporan harian" class="w-full border rounded p-2 mb-4"></textarea>
+
+    <!-- Stack Teknologi -->
+    <label class="block font-semibold mb-2">Stack Teknologi</label>
+    <input id="stack" type="text" placeholder="Contoh: Node.js, Express.js, SQLite, TailwindCSS" class="w-full border rounded p-2 mb-4">
+
+    <!-- Struktur Fail -->
+    <label class="block font-semibold mb-2">Struktur Fail</label>
+    <select id="structure" class="w-full border rounded p-2 mb-4">
+      <option value="modular">Modular (routes, controllers, db, middleware)</option>
+      <option value="monolithic">Satu Fail (monolithic)</option>
+    </select>
+
+    <!-- Button Generate -->
+    <button onclick="generatePrompt()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 w-full mb-4">Generate Prompt</button>
+
+    <!-- Hasil Prompt -->
+    <label class="block font-semibold mb-2">Prompt Hasil</label>
+    <textarea id="resultPrompt" rows="8" class="w-full border rounded p-2" readonly></textarea>
+  </div>
+
+  <script>
+    function generatePrompt() {
+      const systemName = document.getElementById('systemName').value.trim();
+      const features = document.getElementById('features').value.trim();
+      const stack = document.getElementById('stack').value.trim();
+      const structure = document.getElementById('structure').value;
+
+      let prompt = `Bina satu sistem bernama ${systemName}.\n\n`;
+      if (features) {
+        prompt += `Fungsi Utama:\n${features}\n\n`;
+      }
+      if (stack) {
+        prompt += `Gunakan stack teknologi berikut:\n${stack}\n\n`;
+      }
+      if (structure === 'modular') {
+        prompt += `Kod mesti modular dengan susunan fail berikut:\n- index.js (entry point)\n- routes/\n- controllers/\n- db.js\n- middleware/\n`;
+      } else {
+        prompt += `Kod mesti dalam satu fail index.js (monolithic style).\n`;
+      }
+
+      document.getElementById('resultPrompt').value = prompt;
+    }
+  </script>
+</body>
+</html>
